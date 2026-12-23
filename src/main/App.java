@@ -551,7 +551,7 @@ public class App {
 
     public boolean saveAcc(String username, String password) {
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(ACCOUNT_FILE, true))) {
-            bufferedWriter.write(username + DELIMITER + password);
+            bufferedWriter.write(username + DELIMITER + PasswordHasher.hash(password));
             bufferedWriter.newLine();
             return true;
         } catch (IOException e) {
@@ -561,24 +561,29 @@ public class App {
     }
 
     public boolean verifyLogin(String username, String password) {
-        String currentLine;
-        String array[];
+        File accFile = new File(ACCOUNT_FILE);
+        if (!accFile.exists()) return false;
 
         try {
-            BufferedReader bufferedReader = new BufferedReader(new FileReader(ACCOUNT_FILE));
+            List<String> lines = Files.readAllLines(accFile.toPath());
+            for (int i = 0; i < lines.size(); i++) {
+                String[] parts = lines.get(i).split(DELIMITER, 2);
+                if (parts.length != 2 || !parts[0].equals(username)) continue;
 
-            while ((currentLine = bufferedReader.readLine()) != null) {
-                array = currentLine.split(DELIMITER, 2);
-                if (array[0].equals(username) && array[1].equals(password)) {
-                    return true;
+                if (PasswordHasher.isHashed(parts[1])) {
+                    return PasswordHasher.verify(password, parts[1]);
                 }
+                // akun lama masih teks biasa: ubah ke hash saat login berhasil
+                if (!parts[1].equals(password)) return false;
+                lines.set(i, username + DELIMITER + PasswordHasher.hash(password));
+                Files.write(accFile.toPath(), lines);
+                return true;
             }
-        } catch (Exception e) {
+        } catch (IOException e) {
             System.out.println("Error reading file");
         }
 
         return false;
-
     }
 
     public boolean changeUsername(String oldUsername, String newUsername) {
