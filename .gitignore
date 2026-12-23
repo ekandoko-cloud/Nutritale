@@ -34,3 +34,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Nutritales local data ###
+src/main/accounts.txt
+src/saves/
