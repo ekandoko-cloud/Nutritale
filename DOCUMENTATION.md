@@ -135,7 +135,7 @@ Package ini menyimpan semua enum yang digunakan untuk menggantikan magic-string 
   - `Vault vault`, `MusicPlayer musicPlayer`, `MapTraversal mapTraversal`, `WaypointSystem waypointSystem`, `GachaSystem gachaSystem`, `SaveLoadSystem saveload`
 - **Method utama:**
   - `startMenu()` — menu awal Login/Register/Keluar
-  - `register()` — input username/password, simpan ke `accounts.txt`
+  - `register()` — input username/password, simpan ke `accounts.txt` (password di-hash PBKDF2 oleh `PasswordHasher`)
   - `login()` — verifikasi akun, load save atau buat party baru (4 karakter `CLASSLESS`)
   - `checkUsername()`, `saveAcc()`, `verifyLogin()` — manajemen akun file
   - `mainMenu()` — menu utama setelah login (inventory, shop, craft, forge, skill, encyclopedia, gacha, quest, adventure, map, vault, music, save)
@@ -574,7 +574,7 @@ Package ini menyimpan semua enum yang digunakan untuk menggantikan magic-string 
 - **Tipe:** class
 - **Atribut (final):** `playlist (ArrayList<String>), filenames (ArrayList<String>)` — lagu & path file `.wav`
 - **Atribut mutable:** `currentIndex (int, default -1), currentSong (String), isPlaying (boolean), clip (Clip)`
-- **Konstruktor:** pre-populate 5 lagu (Pamungkas, Rex Orange County, Backstreet Boys, Taylor Swift, Gloria Gaynor)
+- **Konstruktor:** pre-populate 5 lagu orisinal (Valerion Harbor, Fields of Grandis, Lumina Nights, March to Aldoria, Asgard Library)
 - **Method:**
   - `getPlaylist`, `getCurrentSong`, `isPlaying`, `getCurrentIndex`, `size`
   - `play(int index)` — stop sebelumnya, set currentIndex & currentSong, startClip
